@@ -8,10 +8,10 @@ This project implements an end-to-end **cybersecurity data pipeline** that captu
 
 The system is designed to:
 
-* Capture attacker behavior using honeypots
+* Capture phishing email attacker using honeypots 
 * Stream logs in real-time via Kafka
 * Process and clean data using Apache-Spark
-* Build ML models for threat detection
+* Build ML models for threat detection of phishing email attack 
 
 ---
 
@@ -23,7 +23,7 @@ The system is designed to:
 
 1. **Honeypot Layer**
 
-   * Simulated vulnerable services capture attacker activity
+   * Simulated vulnerable services capture attacker mail activity
    * Logs are collected and forwarded using Fluent Bit
 
 2. **Kafka Streaming Layer**
@@ -31,10 +31,10 @@ The system is designed to:
    * Processes incoming logs into structured topics
    * Categorizes events like:
 
-     * Suspicious commands
-     * Authentication attempts
-     * Network attacks
-     * Lateral Movement
+     * phishing_credential
+     * phishing_payment
+     * phishing_malware
+     * phishing_data
 
 3. **Databricks Layer**
 
@@ -65,14 +65,13 @@ The system is designed to:
 ###  Honeypot Layer
 
 * **Debian-based environment**
-* Dockerized honeypot services
+* Dockerized honeypot mail services
 * Captures:
 
-  * Network attacks
-  * Unauthorized access attempts
-  * Malicious commands
-  * File upload
-  * Lateral Movement
+     * phishing_credential
+     * phishing_payment
+     * phishing_malware
+     * phishing_data
 
 ###  Fluent Bit (Log Forwarder)
 
@@ -85,9 +84,10 @@ The system is designed to:
 * Acts as a real-time data pipeline
 * Topics include:
 
-  * `cowrie-command-suspicious`
-  * `cowrie-command-input`
-  * `honeypot-network-attack-events`
+      * `phishing_credential`
+     * `phishing_payment`
+     * `phishing_malware`
+     * `phishing_data`
 
 ### Databricks
 
@@ -174,22 +174,11 @@ This notebook:
 
 ---
 
-## Key Files Explained
-
-| File                                       | Description                        |
-| ------------------------------------------ | ---------------------------------- |
-| `installation-of-honeypot.sh`              | Sets up honeypot environment       |
-| `kafka-docker-compose.yaml`                | Kafka + Zookeeper setup            |
-| `fluent-docker-compose-bit.yaml`           | Fluent Bit deployment              |
-| `data-extraction-pipeline-fluent-bit.conf` | Log collection & forwarding config |
-| `parse.yaml`                               | Log parsing rules                  |
-| `1-notebook-kafka-to-Databrick.py`         | Databricks streaming + ML pipeline |
-
 ---
 
 ##  Use Cases
 
-* Intrusion detection systems (IDS)
+* Intrusion detection systems (IDS) basically for 
 * Threat intelligence pipelines
 * Security analytics dashboards
 * ML-based anomaly detection
