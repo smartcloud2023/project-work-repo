@@ -1,4 +1,4 @@
-# A Real-Time Cyber Threat Detection Framework Using Honeypot Telemetry, Streaming Analytics, and Multi-Model AI Fusion for NHS
+# A Real-Time Phishing Detection Framework Using Honeypot Telemetry, Streaming Analytics, and Multi-Model AI Fusion for NHS
 
 #  Honeypot to Kafka then to Databricks Streaming Pipeline
 
